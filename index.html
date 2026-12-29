@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Parag Khalde — Senior DevOps Engineer | Kubernetes, PostgreSQL &amp; Platform Reliability</title>
+    <title>Parag Khalde — Senior DevOps Engineer, Kubernetes &amp; PostgreSQL</title>
     <meta
       name="description"
-      content="Parag Khalde is a Senior DevOps Engineer in Mumbai. He builds and runs Kubernetes and OpenShift platforms, highly available PostgreSQL, backups and CI/CD for teams worldwide."
+      content="Senior DevOps Engineer in Mumbai, working with teams worldwide on Kubernetes and OpenShift platforms, highly available PostgreSQL, backups and CI/CD."
     />
     <meta name="author" content="Parag Khalde" />
     <meta name="theme-color" content="#0b0c0b" />
@@ -17,9 +17,14 @@
     <meta property="og:title" content="Parag Khalde — I keep production boring." />
     <meta property="og:description" content="Senior DevOps Engineer. Kubernetes, OpenShift, PostgreSQL on Kubernetes, backups and CI/CD." />
     <meta property="og:image" content="https://pragueedevops.vercel.app/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Parag Khalde, Senior DevOps Engineer: I keep production boring." />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script>
       // Set theme before first paint so the page never flashes the wrong colours.
@@ -31,9 +36,14 @@
         }
         var saved = null;
         try { saved = localStorage.getItem("theme"); } catch (e) {}
+        if (saved !== "light" && saved !== "dark") saved = null;
         var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.classList.add("js");
+        // If script.js never runs (blocked or broken), show the content instead of leaving it hidden.
+        setTimeout(function () {
+          if (!window.pkReady) document.documentElement.classList.remove("js");
+        }, 4000);
       })();
     </script>
 
@@ -522,7 +532,7 @@
 
           <div class="contact__mail" data-reveal>
             <a class="mail-link" href="mailto:pragueedevops@gmail.com?subject=Hello%20Parag">pragueedevops@gmail.com</a>
-            <button class="copy-btn" id="copyEmail" type="button" data-email="pragueedevops@gmail.com">
+            <button class="copy-btn" id="copyEmail" type="button" data-email="pragueedevops@gmail.com" aria-label="Copy email address">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
               <span>Copy</span>
             </button>

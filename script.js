@@ -39,12 +39,21 @@
   /* ---------- Mobile menu ---------- */
   var menuToggle = document.getElementById("menuToggle");
   var mobileMenu = document.getElementById("mobileMenu");
+  var behindMenu = [document.getElementById("main"), document.querySelector(".footer")];
 
   function setMenu(open) {
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     mobileMenu.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
+    // Keep keyboard and screen-reader focus inside the menu while it covers the page.
+    behindMenu.forEach(function (el) {
+      if (el) el.inert = open;
+    });
+    if (open) {
+      var firstLink = mobileMenu.querySelector("a");
+      if (firstLink) firstLink.focus({ preventScroll: true });
+    }
   }
   menuToggle.addEventListener("click", function () {
     setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
@@ -71,13 +80,17 @@
           if (!entry.isIntersecting) return;
           var id = entry.target.id;
           navLinks.forEach(function (a) {
-            a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+            var on = a.getAttribute("href") === "#" + id;
+            a.classList.toggle("is-active", on);
+            if (on) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
           });
         });
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    ["services", "work", "process", "experience", "about", "contact"].forEach(function (id) {
+    // "top" (the hero) has no nav link, so reaching it clears the highlight.
+    ["top", "services", "work", "process", "experience", "about", "contact"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     });
@@ -166,10 +179,30 @@
       nodes.push(n);
     }
     if (!reduceMotion) {
-      setInterval(function () {
+      var nodesTimer = null;
+      var heroOnScreen = true;
+      var tick = function () {
         var pick = nodes[Math.floor(Math.random() * nodes.length)];
         pick.classList.toggle("on");
-      }, 420);
+      };
+      var syncNodes = function () {
+        var run = heroOnScreen && !document.hidden;
+        if (run && !nodesTimer) nodesTimer = setInterval(tick, 420);
+        if (!run && nodesTimer) {
+          clearInterval(nodesTimer);
+          nodesTimer = null;
+        }
+      };
+      var heroEl = document.querySelector(".hero");
+      if ("IntersectionObserver" in window && heroEl) {
+        new IntersectionObserver(function (entries) {
+          heroOnScreen = entries[0].isIntersecting;
+          heroEl.classList.toggle("is-paused", !heroOnScreen);
+          syncNodes();
+        }).observe(heroEl);
+      }
+      document.addEventListener("visibilitychange", syncNodes);
+      syncNodes();
     }
   }
 
@@ -222,12 +255,26 @@
           copyBtn.querySelector("span").textContent = "Copy";
         }, 2200);
       };
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = email;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+        if (ok) done();
+        else window.location.href = "mailto:" + email;
+      };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(email).then(done, function () {
-          window.location.href = "mailto:" + email;
-        });
+        navigator.clipboard.writeText(email).then(done, fallback);
       } else {
-        window.location.href = "mailto:" + email;
+        fallback();
       }
     });
   }
@@ -250,4 +297,7 @@
     tick();
     setInterval(tick, 30000);
   }
+
+  // Everything above ran: the inline safety net in index.html can stand down.
+  window.pkReady = true;
 })();

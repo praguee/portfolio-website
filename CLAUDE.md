@@ -17,6 +17,7 @@ Audience: hiring managers and freelance clients.
   - `script.js`: theme toggle, mobile menu, scroll reveals, count-ups, status-card nodes, copy email, IST clock.
   - `favicon.svg`.
   - `assets/`: `parag.webp`/`parag.jpg` (photo), `Parag_Khalde_Resume.pdf` (public copy, no phone number), `og-image.png` (1200×630 social preview).
+  - `404.html` (Vercel serves it for missing pages; use absolute `/` paths in it), `robots.txt`, `sitemap.xml` (update `lastmod` on big changes), `favicon.ico`, `apple-touch-icon.png`.
 - Fonts (Google Fonts): Inter Tight (UI and headings), Instrument Serif italic (accent words), JetBrains Mono (labels).
 - Accent colour: lime `#c8f169` on dark, `#3a6b12` for text in light mode.
 
@@ -30,6 +31,9 @@ Audience: hiring managers and freelance clients.
 - The résumé on the site is the public copy without the phone number: `~/personal/resume/Parag_Khalde_Resume_public.pdf`, copied to `assets/Parag_Khalde_Resume.pdf`. The full copy with the phone number is only for direct applications. When the résumé changes, rebuild both.
 
 ## Checking changes
+
+- Colour tokens: dark values sit on `:root` so the page keeps its colours without JS. Avoid `color-mix()`, because iOS 15–16.1 drops it; add plain tokens per theme instead. Keep `--faint` at 4.5:1 or better on every surface.
+- Never put `backdrop-filter`, `filter` or `transform` on `.nav` itself. That would make it the containing block for the fixed mobile menu. The glass effect lives on `.nav::before`.
 
 - Respect `prefers-reduced-motion`. Keep the skip link, alt text and aria labels.
 - Check dark, light and 390px mobile. Full-page headless screenshot:
