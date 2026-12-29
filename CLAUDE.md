@@ -1,6 +1,6 @@
 # Portfolio website
 
-Parag Khalde's personal portfolio: https://parag-khalde.vercel.app/ (moving from GitHub Pages, https://praguee.github.io/portfolio-website/)
+Parag Khalde's personal portfolio: https://pragueedevops.vercel.app/ (moved from GitHub Pages, https://praguee.github.io/portfolio-website/)
 Audience: hiring managers and freelance clients.
 
 ## Stack
@@ -8,9 +8,9 @@ Audience: hiring managers and freelance clients.
 - Plain HTML, CSS and vanilla JS. No framework, no build step, no npm.
 - Hosted on Vercel from the `praguee/portfolio-website` GitHub repo: `main` is production, other branches get preview links.
 - `vercel.json` sets security headers, including a strict Content-Security-Policy. If you change the inline theme script in `index.html`, recompute its sha256 hash and update it in the CSP, or the script will be blocked.
-- The inline theme script also redirects visitors from the old `praguee.github.io` address to Vercel.
+- Visitors to the old `praguee.github.io` address are forwarded to Vercel by a check at the top of the inline theme script (once the Vercel address is live).
 - `.vercelignore` keeps this file off the live site.
-- Site URLs (canonical, og:url, og:image, JSON-LD) use `https://parag-khalde.vercel.app/`. Update all of them if the address changes.
+- Site URLs (canonical, og:url, og:image, JSON-LD) use `https://pragueedevops.vercel.app/`. Update all of them if the address changes.
 - Files:
   - `index.html`: all content, meta/OG tags and JSON-LD.
   - `style.css`: design tokens at the top (dark default, light via `[data-theme="light"]`).
@@ -22,7 +22,7 @@ Audience: hiring managers and freelance clients.
 
 ## Rules
 
-- Email: only **khaldeparag@gmail.com**. Never the work email.
+- Email on the site (contact, JSON-LD, public résumé): **pragueedevops@gmail.com**, Parag's business and freelance address. Never the work email.
 - Git author: `praguee <khaldeparag@gmail.com>`.
 - **No confidential employer or client information.** Don't add internal incidents, inventory counts (tables, clusters, connectors, ingress rules, bindings), customer names or offboarding details, vulnerability details, or internal tool names. Only Parag's own outcome metrics are kept: 4.5 s failover, ~270k etcd writes/day, backup downtime from hours to ~2 min.
 - Case studies stay anonymised ("a financial-market infrastructure client", "a food-tech company").
