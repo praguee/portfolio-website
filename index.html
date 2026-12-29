@@ -2,436 +2,562 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parag Khalde — Senior DevOps Engineer | Kubernetes, PostgreSQL &amp; Platform Reliability</title>
+    <meta
+      name="description"
+      content="Parag Khalde is a Senior DevOps Engineer in Mumbai. He builds and runs Kubernetes and OpenShift platforms, highly available PostgreSQL, backups and CI/CD for teams worldwide."
+    />
+    <meta name="author" content="Parag Khalde" />
+    <meta name="theme-color" content="#0b0c0b" />
+    <link rel="canonical" href="https://pragueedevops.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pragueedevops.vercel.app/" />
+    <meta property="og:title" content="Parag Khalde — I keep production boring." />
+    <meta property="og:description" content="Senior DevOps Engineer. Kubernetes, OpenShift, PostgreSQL on Kubernetes, backups and CI/CD." />
+    <meta property="og:image" content="https://pragueedevops.vercel.app/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <script>
+      // Set theme before first paint so the page never flashes the wrong colours.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Parag Khalde",
+        "jobTitle": "Senior DevOps Engineer",
+        "url": "https://pragueedevops.vercel.app/",
+        "email": "mailto:pragueedevops@gmail.com",
+        "image": "https://pragueedevops.vercel.app/assets/parag.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/parag-khalde-2a85b1172/", "https://github.com/praguee"],
+        "knowsAbout": ["Kubernetes", "Red Hat OpenShift", "PostgreSQL", "CloudNativePG", "Disaster recovery", "GitLab CI/CD", "Ansible", "Terraform", "Prometheus", "Grafana"]
+      }
+    </script>
   </head>
+
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Parag Khalde</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li>
-            <img
-              id="modeToggle"
-              class="icon color-icon"
-              src="./assets/theme_light.png"
-              src-light="./assets/theme_light.png"
-              src-dark="./assets/theme_dark.png"
-              alt="Color them icon"
-            />
-          </li>
-        </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Parag Khalde</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-          <li>
-            <img
-              id="modeToggle2"
-              class="icon color-icon"
-              src="./assets/theme_light.png"
-              src-light="./assets/theme_light.png"
-              src-dark="./assets/theme_dark.png"
-              alt="Color them icon"
-            />
-          </li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile.jpg" alt="Parag Khalde profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Parag Khalde</h1>
-        <p class="section__text__p2">DevOps Engineer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/resume-example.pdf')"
-          >
-            Download CV
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+      <div class="nav__inner container">
+        <a class="brand" href="#top" aria-label="Parag Khalde, back to top">
+          <span class="brand__mark" aria-hidden="true">pk</span>
+          <span class="brand__name">Parag Khalde</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="nav__actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
           </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
+          <a class="btn btn--small btn--accent magnetic nav__cta" href="#contact">Let's talk</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span>
           </button>
         </div>
-        <div id="socials-container">
-          <img
-          src="./assets/linkedin_light.png"
-          src-light="./assets/linkedin_light.png"
-          src-dark="./assets/linkedin_dark.png"
-          alt="My LinkedIn profile"
-          class="icon linkedin-icon"
-          onclick="location.href='https://www.linkedin.com/in/parag-khalde-2a85b1172/'"
-          />
-          <img
-            src="./assets/github_light.png"
-            src-light="./assets/github_light.png"
-            src-dark="./assets/github_dark.png"
-            alt="My github profile"
-            class="icon github-icon"
-            onclick="location.href='https://github.com/praguee'"
-          />
-         </div>
-        </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.jpg"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience_light.png"
-                src-light="./assets/experience_light.png"
-                src-dark="./assets/experience_dark.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>5+ years <br />DevOps Engineer</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education_light.png"
-                src-light="./assets/education_light.png"
-                src-dark="./assets/education_dark.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>B.E. Bachelors Degree </p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              A DevOps Engineer with more than five years of hands on experience years of experience, specializing in Kubernetes, Redhat Openshift, Openshift Virtualization,VMware esxi, Ansible automation platform and Observability stack.
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <nav aria-label="Mobile">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <div class="hero__grid-lines" aria-hidden="true"></div>
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="container hero__inner">
+          <div class="hero__head">
+            <p class="eyebrow" data-reveal>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Senior DevOps Engineer · Mumbai, India · Working with teams worldwide
             </p>
+
+            <h1 class="hero__title" aria-label="I keep production boring.">
+              <span class="line" aria-hidden="true"><span class="word">I keep production</span></span>
+              <span class="line" aria-hidden="true"><span class="word"><em>boring.</em></span></span>
+            </h1>
           </div>
+
+          <div class="hero__copy">
+            <p class="hero__lede" data-reveal>
+              I build and run Kubernetes platforms, PostgreSQL and the backups behind them, so your team can ship
+              without the 3&nbsp;a.m. pages. Six years across fintech, logistics, telecom and food tech.
+            </p>
+
+            <div class="hero__ctas" data-reveal>
+              <a class="btn btn--accent btn--large magnetic" href="#contact">
+                Work with me
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--large magnetic" href="./assets/Parag_Khalde_Resume.pdf" download>
+                Download résumé
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Status board: a playful "status page" for a person -->
+          <aside class="status" data-reveal aria-label="Highlights">
+            <div class="status__head">
+              <span class="mono">parag.status</span>
+              <span class="status__pill"><span class="pulse-dot" aria-hidden="true"></span>All systems operational</span>
+            </div>
+
+            <div class="status__cluster" aria-hidden="true">
+              <div class="nodes" id="nodes"></div>
+              <svg class="heartbeat" viewBox="0 0 300 60" preserveAspectRatio="none">
+                <path d="M0 30 H70 L82 30 L90 12 L100 50 L110 6 L120 42 L128 30 H190 L200 30 L208 18 L216 40 L224 30 H300" />
+              </svg>
+            </div>
+
+            <dl class="status__rows">
+              <div class="status__row">
+                <dt>PostgreSQL failover</dt>
+                <dd><span class="count" data-to="4.5" data-decimals="1">4.5</span>&nbsp;s · zero data loss</dd>
+              </div>
+              <div class="status__row">
+                <dt>etcd writes removed</dt>
+                <dd>~<span class="count" data-to="270">270</span>k / day</dd>
+              </div>
+              <div class="status__row">
+                <dt>Backup downtime</dt>
+                <dd>hours → <span class="count" data-to="2">2</span>&nbsp;min</dd>
+              </div>
+              <div class="status__row">
+                <dt>In production since</dt>
+                <dd>2020</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
-      </div>
-      <img
-        src="./assets/arrow_light.png"
-        src-light="./assets/arrow_light.png"
-        src-dark="./assets/arrow_dark.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">DevOps Engineering</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>OpenShift and Openshift Virtualization</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Kubernetes</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Docker, Podman</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Ansible automation platform</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Observability stack via Prometheus and Grafana</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Devops Engineering</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>AWS, OCI</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>VMware esxi</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SAP</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark_light.png"
-                  src-light="./assets/checkmark_light.png"
-                  src-dark="./assets/checkmark_dark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Linux, Windows</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow_light.png"
-        src-light="./assets/arrow_light.png"
-        src-dark="./assets/arrow_dark.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Containerization using Docker</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/praguee/Containerizing-responsive-portfolio'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://drive.google.com/drive/u/0/folders/1iRZy_-cV1hFFOrdBedejERaMKxTOGzBA'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">CI/CD Pipeline with Jenkins</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/praguee/jenkins-CICID-k3s-portfolio'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://drive.google.com/drive/u/1/folders/1wCvV4uPUeKE0rkeOrtW5RTqZ1tWZuPTb'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">CI/CD Pipeline for Portfolio Application Deployment on K3s Cluster with Jenkins Automation</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/praguee/jenkins-CICID-k3s-portfolio'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://drive.google.com/drive/u/1/folders/1yXDC1O0zu8JuOlpmkh7QPERpJIbl5puU'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow_light.png"
-        src-light="./assets/arrow_light.png"
-        src-dark="./assets/arrow_dark.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email_light.png"
-            src-light="./assets/email_light.png"
-            src-dark="./assets/email_dark.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:examplemail@gmail.com">khaldeparag@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin_light.png"
-            src-light="./assets/linkedin_light.png"
-            src-dark="./assets/linkedin_dark.png"
-            alt="My LinkedIn profile"
-            class="icon linkedin-icon"
-            onclick="location.href='https://www.linkedin.com/in/parag-khalde-2a85b1172/'"
-          />
-          <p><a href="https://www.linkedin.com/in/parag-khalde-2a85b1172/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+
+        <a class="scroll-cue" href="#services" aria-label="Scroll to services">
+          <span class="mono">scroll</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" role="region" aria-label="Tools I work with">
+        <div class="marquee__track">
+          <ul>
+            <li>Kubernetes</li><li>OpenShift</li><li>PostgreSQL</li><li>CloudNativePG</li><li>Kafka</li><li>Terraform</li>
+            <li>Ansible</li><li>GitLab CI</li><li>ArgoCD</li><li>Prometheus</li><li>Grafana</li><li>Velero</li>
+            <li>Traefik</li><li>Kyverno</li><li>Harbor</li><li>Keycloak</li><li>OpenBao</li><li>Helm</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Kubernetes</li><li>OpenShift</li><li>PostgreSQL</li><li>CloudNativePG</li><li>Kafka</li><li>Terraform</li>
+            <li>Ansible</li><li>GitLab CI</li><li>ArgoCD</li><li>Prometheus</li><li>Grafana</li><li>Velero</li>
+            <li>Traefik</li><li>Kyverno</li><li>Harbor</li><li>Keycloak</li><li>OpenBao</li><li>Helm</li>
           </ul>
         </div>
-      </nav>
-      <p>Copyright &#169; 2024 Parag Khalde. All Rights Reserved.</p>
+      </div>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section__head">
+            <p class="section__index mono" data-reveal>01 — Services</p>
+            <h2 class="section__title" data-reveal>What I can <em>help</em> with</h2>
+            <p class="section__intro" data-reveal>
+              Hands-on work on the parts of your platform that hurt most when they fail. Fixed-scope audits,
+              builds and migrations, or ongoing care.
+            </p>
+          </div>
+
+          <div class="bento">
+            <article class="card card--wide spot" data-reveal>
+              <span class="card__num mono">/01</span>
+              <h3>Kubernetes &amp; OpenShift</h3>
+              <p class="card__kicker">Clusters that stay healthy.</p>
+              <p>Setup, upgrades, hardening and health checks for Kubernetes, K3s and Red Hat OpenShift, including ingress, storage, secrets and policy.</p>
+              <ul class="tags"><li>Kubernetes</li><li>K3s</li><li>OpenShift</li><li>Helm</li><li>Traefik</li></ul>
+            </article>
+
+            <article class="card spot" data-reveal>
+              <span class="card__num mono">/02</span>
+              <h3>PostgreSQL on Kubernetes</h3>
+              <p class="card__kicker">Databases that fail over, not fall over.</p>
+              <p>High availability with CloudNativePG and PgBouncer, and major-version upgrades with zero data loss.</p>
+              <ul class="tags"><li>CloudNativePG</li><li>PgBouncer</li></ul>
+            </article>
+
+            <article class="card spot" data-reveal>
+              <span class="card__num mono">/03</span>
+              <h3>Backup &amp; disaster recovery</h3>
+              <p class="card__kicker">Backups you've actually restored.</p>
+              <p>Velero, Longhorn and offsite storage, with checks on every backup and restore drills on a schedule.</p>
+              <ul class="tags"><li>Velero</li><li>Longhorn</li><li>Azure Blob</li></ul>
+            </article>
+
+            <article class="card card--wide spot" data-reveal>
+              <span class="card__num mono">/04</span>
+              <h3>CI/CD &amp; supply chain</h3>
+              <p class="card__kicker">Pipelines your developers trust.</p>
+              <p>GitLab CI and runners, Harbor and Nexus registries, image scanning and Kyverno policy.</p>
+              <ul class="tags"><li>GitLab CI</li><li>Harbor</li><li>Kyverno</li></ul>
+            </article>
+
+            <article class="card card--wide spot" data-reveal>
+              <span class="card__num mono">/05</span>
+              <h3>VMware exit</h3>
+              <p class="card__kicker">Off VMware, onto OpenShift Virtualization.</p>
+              <p>Assessment, a tested migration path (cold and warm) and a cutover plan that keeps downtime low.</p>
+              <ul class="tags"><li>OpenShift Virtualization</li><li>ESXi</li></ul>
+            </article>
+
+            <article class="card spot" data-reveal>
+              <span class="card__num mono">/06</span>
+              <h3>Observability</h3>
+              <p class="card__kicker">Alerts that mean something.</p>
+              <p>Prometheus, Grafana and Loki set up properly: dashboards people actually open, and alert rules tuned so a page means a real problem.</p>
+              <ul class="tags"><li>Prometheus</li><li>Grafana</li><li>Loki</li><li>Sentry</li></ul>
+            </article>
+          </div>
+
+          <div class="engage" data-reveal>
+            <div class="engage__item">
+              <span class="mono">Audit</span>
+              <p>Fixed scope and a written report you can act on. Usually one to two weeks.</p>
+            </div>
+            <div class="engage__item">
+              <span class="mono">Build or migrate</span>
+              <p>Planned, rehearsed on a copy, then rolled out in small steps with a way back.</p>
+            </div>
+            <div class="engage__item">
+              <span class="mono">Ongoing care</span>
+              <p>Monthly upgrades, patching and a second pair of hands when something breaks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section class="section section--alt" id="work">
+        <div class="container">
+          <div class="section__head">
+            <p class="section__index mono" data-reveal>02 — Selected work</p>
+            <h2 class="section__title" data-reveal>Results, <em>measured</em></h2>
+            <p class="section__intro" data-reveal>
+              A few problems I've solved in production. Internal details are left out on purpose; the numbers are my own.
+            </p>
+          </div>
+
+          <ol class="cases">
+            <li class="case" data-reveal>
+              <div class="case__meta mono"><span>01</span><span>Databases</span></div>
+              <div class="case__body">
+                <h3>High-availability PostgreSQL on Kubernetes</h3>
+                <p>
+                  Designed a CloudNativePG platform with streaming replication, PgBouncer, declarative databases and nightly
+                  backups. Migrated from PostgreSQL 14 to 17, then proved it with failover, switchover and node-drain drills.
+                </p>
+                <ul class="tags"><li>CloudNativePG</li><li>PgBouncer</li><li>PostgreSQL 17</li></ul>
+              </div>
+              <div class="case__metric">
+                <span class="metric"><span class="count" data-to="4.5" data-decimals="1">4.5</span><small>s</small></span>
+                <span class="metric__label">failover, zero data loss</span>
+              </div>
+            </li>
+
+            <li class="case" data-reveal>
+              <div class="case__meta mono"><span>02</span><span>Kubernetes</span></div>
+              <div class="case__body">
+                <h3>Cutting etcd write load</h3>
+                <p>
+                  Measured etcd writes per component on a K3s cluster, then tuned leader election for kube-vip, Kyverno,
+                  the scheduler and the Strimzi operator.
+                </p>
+                <ul class="tags"><li>K3s</li><li>etcd</li><li>kube-vip</li><li>Kyverno</li></ul>
+              </div>
+              <div class="case__metric">
+                <span class="metric">~<span class="count" data-to="270">270</span><small>k</small></span>
+                <span class="metric__label">fewer etcd writes a day, one cluster</span>
+              </div>
+            </li>
+
+            <li class="case" data-reveal>
+              <div class="case__meta mono"><span>03</span><span>Reliability</span></div>
+              <div class="case__body">
+                <h3>Backups that are proven, not assumed</h3>
+                <p>
+                  Audited database backups and rebuilt the process with size, content and integrity checks. Added offsite
+                  Velero and Longhorn backups with a tested restore path, and a two-pass Nexus backup.
+                </p>
+                <ul class="tags"><li>Velero</li><li>Longhorn</li><li>Nexus</li></ul>
+              </div>
+              <div class="case__metric">
+                <span class="metric"><span class="count" data-to="2">2</span><small>min</small></span>
+                <span class="metric__label">backup downtime, down from hours</span>
+              </div>
+            </li>
+
+            <li class="case" data-reveal>
+              <div class="case__meta mono"><span>04</span><span>Migration</span></div>
+              <div class="case__body">
+                <h3>From VMware to OpenShift Virtualization</h3>
+                <p>
+                  For a financial-market infrastructure client, moved virtual machines to OpenShift Virtualization using cold
+                  and warm migration, after testing direct-LUN and snapshot-based paths first.
+                </p>
+                <ul class="tags"><li>OpenShift Virtualization</li><li>VMware ESXi</li></ul>
+              </div>
+              <div class="case__metric">
+                <span class="metric metric--word">Tested</span>
+                <span class="metric__label">every migration path before cutover</span>
+              </div>
+            </li>
+
+            <li class="case" data-reveal>
+              <div class="case__meta mono"><span>05</span><span>Security</span></div>
+              <div class="case__body">
+                <h3>Access reviews, automated</h3>
+                <p>
+                  Wrote read-only audit tools for Kubernetes RBAC, Harbor, Nexus and AWX, and removed access that was
+                  no longer needed. The next review is a script run.
+                </p>
+                <ul class="tags"><li>RBAC</li><li>Harbor</li><li>Nexus</li><li>AWX</li></ul>
+              </div>
+              <div class="case__metric">
+                <span class="metric"><span class="count" data-to="4">4</span></span>
+                <span class="metric__label">systems audited by script</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ PROCESS ============ -->
+      <section class="section" id="process">
+        <div class="container">
+          <div class="section__head">
+            <p class="section__index mono" data-reveal>03 — Process</p>
+            <h2 class="section__title" data-reveal>How I <em>work</em></h2>
+          </div>
+
+          <ol class="steps">
+            <li class="step" data-reveal>
+              <span class="step__num">01</span>
+              <h3>Measure first</h3>
+              <p>No change without a baseline. If I can't measure an improvement, I don't claim it.</p>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__num">02</span>
+              <h3>Rehearse on a copy</h3>
+              <p>Upgrades and migrations run on a copy before they go anywhere near production.</p>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__num">03</span>
+              <h3>Small steps, a way back</h3>
+              <p>Backups first, dry runs, exact lists. Every change can be rolled back.</p>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__num">04</span>
+              <h3>Leave a runbook</h3>
+              <p>When I'm done, your team can run it without me.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section section--alt" id="experience">
+        <div class="container">
+          <div class="section__head section__head--split">
+            <div>
+              <p class="section__index mono" data-reveal>04 — Experience</p>
+              <h2 class="section__title" data-reveal>Six years in <em>production</em></h2>
+            </div>
+            <a class="btn btn--ghost magnetic" href="./assets/Parag_Khalde_Resume.pdf" download data-reveal>
+              Full résumé (PDF)
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+            </a>
+          </div>
+
+          <ol class="timeline">
+            <li class="role" data-reveal>
+              <span class="role__when mono">Sep 2025 — Now</span>
+              <div class="role__what">
+                <h3>Senior DevOps Engineer</h3>
+                <p class="role__org">InterProducTec Virtual Labs (PreciTaste &amp; PreciBake)</p>
+              </div>
+              <p class="role__summary">Multi-region Kubernetes platform, PostgreSQL, backups, CI/CD and access security.</p>
+            </li>
+            <li class="role" data-reveal>
+              <span class="role__when mono">May 2024 — Sep 2025</span>
+              <div class="role__what">
+                <h3>DevOps Engineer</h3>
+                <p class="role__org">Sunfire Technologies · clients CCIL and Blue Dart</p>
+              </div>
+              <p class="role__summary">OpenShift and OpenShift Virtualization, VMware migration, Red Hat automation and monitoring.</p>
+            </li>
+            <li class="role" data-reveal>
+              <span class="role__when mono">Nov 2021 — May 2024</span>
+              <div class="role__what">
+                <h3>DevOps Engineer</h3>
+                <p class="role__org">Reliance Industries · via ACL Digital and Quess Corp</p>
+              </div>
+              <p class="role__summary">Ten Kubernetes clusters, observability for 15 tenants, Ansible automation and GitLab.</p>
+            </li>
+            <li class="role" data-reveal>
+              <span class="role__when mono">May 2020 — Oct 2021</span>
+              <div class="role__what">
+                <h3>DevOps Engineer</h3>
+                <p class="role__org">Vishakha Art</p>
+              </div>
+              <p class="role__summary">Where it started: a website, a Jenkins pipeline and code-quality checks.</p>
+            </li>
+          </ol>
+
+          <div class="stack" data-reveal>
+            <div class="stack__group">
+              <h3 class="mono">Platforms</h3>
+              <ul class="tags"><li>Kubernetes</li><li>K3s</li><li>OpenShift</li><li>OpenShift Virtualization</li><li>Docker</li><li>Podman</li><li>Rancher</li><li>VMware ESXi</li></ul>
+            </div>
+            <div class="stack__group">
+              <h3 class="mono">Data &amp; messaging</h3>
+              <ul class="tags"><li>PostgreSQL</li><li>CloudNativePG</li><li>PgBouncer</li><li>MongoDB</li><li>Kafka</li><li>Airflow</li></ul>
+            </div>
+            <div class="stack__group">
+              <h3 class="mono">Delivery &amp; automation</h3>
+              <ul class="tags"><li>GitLab CI</li><li>Jenkins</li><li>ArgoCD</li><li>Terraform</li><li>Ansible</li><li>AWX</li><li>Helm</li></ul>
+            </div>
+            <div class="stack__group">
+              <h3 class="mono">Security &amp; ops</h3>
+              <ul class="tags"><li>Kyverno</li><li>RBAC</li><li>OpenBao</li><li>Keycloak</li><li>Trivy</li><li>Prometheus</li><li>Grafana</li><li>Loki</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section" id="about">
+        <div class="container about">
+          <figure class="about__photo" data-reveal>
+            <picture>
+              <source srcset="./assets/parag.webp" type="image/webp" />
+              <img src="./assets/parag.jpg" alt="Portrait of Parag Khalde" width="640" height="800" loading="lazy" />
+            </picture>
+            <figcaption class="mono">Mumbai, IN · 19.07° N, 72.87° E</figcaption>
+          </figure>
+
+          <div class="about__copy">
+            <p class="section__index mono" data-reveal>05 — About</p>
+            <h2 class="section__title" data-reveal>Hi, I'm <em>Parag.</em></h2>
+            <p class="about__lead" data-reveal>
+              I'm a DevOps engineer based in Mumbai. I started in 2020 by deploying a website with Jenkins. Today I run
+              multi-region Kubernetes platforms and the databases on top of them.
+            </p>
+            <p data-reveal>
+              I like the unglamorous parts: upgrades, backups, access reviews. That's where outages hide. I measure before I
+              change anything, rehearse on a copy, and write down what I learn so the next person doesn't have to guess.
+            </p>
+            <p data-reveal>
+              Along the way I've worked on platforms for a clearing corporation, a national courier, one of India's largest
+              conglomerates and a food-tech company running in Europe and the US.
+            </p>
+            <ul class="about__facts" data-reveal>
+              <li><span class="mono">Experience</span><strong>6+ years</strong></li>
+              <li><span class="mono">Education</span><strong>B.E., Information Technology</strong></li>
+              <li><span class="mono">Time zone</span><strong>IST, overlaps with EU and US hours</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact">
+        <div class="container">
+          <p class="section__index mono" data-reveal>06 — Contact</p>
+          <h2 class="contact__title" data-reveal>
+            Got a cluster that keeps you up at <em>night?</em>
+          </h2>
+          <p class="contact__lede" data-reveal>Tell me what's going on, whether it's a project, a role or a problem. I'll get back to you.</p>
+
+          <div class="contact__mail" data-reveal>
+            <a class="mail-link" href="mailto:pragueedevops@gmail.com?subject=Hello%20Parag">pragueedevops@gmail.com</a>
+            <button class="copy-btn" id="copyEmail" type="button" data-email="pragueedevops@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <ul class="contact__links" data-reveal>
+            <li>
+              <a href="https://www.linkedin.com/in/parag-khalde-2a85b1172/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9.3h3.8V21H3.3V9.3Zm6.2 0h3.6v1.6h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8V21h-3.8v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.5V9.3Z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/praguee" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="./assets/Parag_Khalde_Resume.pdf" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+                Résumé
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="mono">© <span id="year">2026</span> Parag Khalde</p>
+        <p class="mono footer__clock">Mumbai <span id="clock">--:--</span> IST</p>
+        <p class="mono">Hand-built. No templates.</p>
+      </div>
     </footer>
-    <script src="script.js"></script>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js" defer></script>
   </body>
 </html>
-     
