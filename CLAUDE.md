@@ -1,6 +1,6 @@
 # Portfolio website
 
-Parag Khalde's personal portfolio: https://pragueedevops.vercel.app/ (moved from GitHub Pages, https://praguee.github.io/portfolio-website/)
+Parag Khalde's personal portfolio: https://pragueedevops.vercel.app/ (Vercel project `portfolio-website`; the old https://praguee.github.io/portfolio-website/ forwards here)
 Audience: hiring managers and freelance clients.
 
 ## Stack
@@ -8,7 +8,7 @@ Audience: hiring managers and freelance clients.
 - Plain HTML, CSS and vanilla JS. No framework, no build step, no npm.
 - Hosted on Vercel from the `praguee/portfolio-website` GitHub repo: `main` is production, other branches get preview links.
 - `vercel.json` sets security headers, including a strict Content-Security-Policy. If you change the inline theme script in `index.html`, recompute its sha256 hash and update it in the CSP, or the script will be blocked.
-- Visitors to the old `praguee.github.io` address are forwarded to Vercel by a check at the top of the inline theme script (once the Vercel address is live).
+- Visitors to the old `praguee.github.io` address are forwarded to Vercel by a check at the top of the inline theme script.
 - `.vercelignore` keeps this file off the live site.
 - Site URLs (canonical, og:url, og:image, JSON-LD) use `https://pragueedevops.vercel.app/`. Update all of them if the address changes.
 - Files:

@@ -24,6 +24,11 @@
     <script>
       // Set theme before first paint so the page never flashes the wrong colours.
       (function () {
+        // The site moved to Vercel: send visitors from the old GitHub Pages address.
+        if (location.hostname === "praguee.github.io") {
+          location.replace("https://pragueedevops.vercel.app/" + location.hash);
+          return;
+        }
         var saved = null;
         try { saved = localStorage.getItem("theme"); } catch (e) {}
         var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
