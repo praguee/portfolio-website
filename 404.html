@@ -3,34 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page not found — Parag Khalde</title>
+    <title>Page not found · Parag Khalde</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0b0c0b" />
+    <meta name="theme-color" content="#e9e9e4" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400&display=swap"
-    />
+    <link rel="preload" href="/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <main id="main" class="hero">
-      <div class="container hero__inner">
-        <div class="hero__head">
-          <p class="eyebrow">Error 404</p>
-          <h1 class="hero__title">
-            <span class="line"><span class="word">Nothing</span></span>
-            <span class="line"><span class="word"><em>here.</em></span></span>
-          </h1>
-        </div>
-        <div class="hero__copy">
-          <p class="hero__lede">This page doesn't exist. The link may be old or mistyped.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--accent btn--large" href="/">Back to the homepage</a>
+      <div class="wrap">
+        <div class="hero__text">
+          <p class="label">404, page not found</p>
+          <h1 class="hero__title">This node isn't in the cluster<span class="hero__dot">.</span></h1>
+          <p class="hero__lede">The link may be old or mistyped. Everything else is still running.</p>
+          <div class="hero__actions">
+            <a class="btn btn--signal" href="/">Back to the homepage</a>
           </div>
         </div>
       </div>

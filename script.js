@@ -1,4 +1,5 @@
-/* Parag Khalde — portfolio interactions. Plain JS, no dependencies. */
+/* Parag Khalde, portfolio: page interactions. Plain JS, no dependencies.
+   The 3D cluster in the hero lives in cluster.js. */
 (function () {
   "use strict";
 
@@ -12,29 +13,43 @@
   });
 
   /* ---------- Theme ---------- */
-  var themeToggle = document.getElementById("themeToggle");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0b0c0b" : "#f3f1ea");
-    themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  var themeToggle = document.getElementById("themeToggle");
+  function syncThemeColor() {
+    var light = root.getAttribute("data-theme") === "light";
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#e9e9e4" : "#0f1011");
+    if (themeToggle) themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
   }
-  applyTheme(root.getAttribute("data-theme") || "dark");
+  syncThemeColor();
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      syncThemeColor();
+    });
+  }
 
-  themeToggle.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  });
-
-  /* ---------- Nav: background on scroll ---------- */
+  /* ---------- Nav background once the page scrolls ---------- */
   var nav = document.getElementById("nav");
+  var ticking = false;
   function onScroll() {
-    nav.classList.toggle("is-scrolled", window.scrollY > 12);
+    ticking = false;
+    nav.classList.toggle("is-scrolled", window.scrollY > 8);
   }
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
   onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------- Mobile menu ---------- */
   var menuToggle = document.getElementById("menuToggle");
@@ -51,27 +66,32 @@
       if (el) el.inert = open;
     });
     if (open) {
+      nav.classList.add("is-scrolled");
       var firstLink = mobileMenu.querySelector("a");
       if (firstLink) firstLink.focus({ preventScroll: true });
+    } else {
+      onScroll();
     }
   }
-  menuToggle.addEventListener("click", function () {
-    setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
-  });
-  mobileMenu.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !mobileMenu.hidden) {
-      setMenu(false);
-      menuToggle.focus();
-    }
-  });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 1100 && !mobileMenu.hidden) setMenu(false);
-  });
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", function () {
+      setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+    mobileMenu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !mobileMenu.hidden) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1100 && !mobileMenu.hidden) setMenu(false);
+    });
+  }
 
-  /* ---------- Active section in nav ---------- */
+  /* ---------- Active section in the nav ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__links a"));
   if ("IntersectionObserver" in window) {
     var sectionObserver = new IntersectionObserver(
@@ -89,64 +109,46 @@
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    // "top" (the hero) has no nav link, so reaching it clears the highlight.
-    ["top", "services", "work", "process", "experience", "about", "contact"].forEach(function (id) {
+    // "top" (the hero) and "contact" have no nav link, so reaching them clears the highlight.
+    ["top", "work", "services", "experience", "about", "contact"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     });
   }
 
-  /* ---------- Count-up numbers ---------- */
+  /* ---------- Count-up for the result numbers ---------- */
   function countUp(el) {
-    var to = parseFloat(el.getAttribute("data-to"));
+    var target = parseFloat(el.getAttribute("data-count"));
     var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    if (reduceMotion || isNaN(to)) {
-      el.textContent = isNaN(to) ? el.textContent : to.toFixed(decimals);
-      return;
-    }
+    if (isNaN(target) || reduceMotion) return;
     var start = null;
-    var duration = 1400;
-    function frame(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * eased).toFixed(decimals);
-      if (p < 1) requestAnimationFrame(frame);
+    var dur = 1200;
+    el.textContent = (0).toFixed(decimals);
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
     }
-    requestAnimationFrame(frame);
+    requestAnimationFrame(step);
   }
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
-
-  // Small stagger for siblings that share a parent (cards, steps, rows).
+  // Stagger siblings that share a parent (service cards, cases, jobs).
   revealEls.forEach(function (el) {
-    var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) {
+    var group = Array.prototype.filter.call(el.parentNode.children, function (c) {
       return c.hasAttribute("data-reveal");
     });
-    var index = siblings.indexOf(el);
-    if (index > 0) el.style.setProperty("--delay", Math.min(index * 0.07, 0.42) + "s");
+    var i = group.indexOf(el);
+    if (group.length > 1 && i > 0) el.style.setProperty("--delay", Math.min(i, 5) * 0.07 + "s");
   });
-
   function reveal(el) {
     el.classList.add("is-visible");
-    Array.prototype.forEach.call(el.querySelectorAll(".count"), countUp);
+    Array.prototype.forEach.call(el.querySelectorAll("[data-count]"), countUp);
   }
-
-  // Everything in the hero is above the fold: show it on load, not on scroll.
-  var heroReveals = revealEls.filter(function (el) {
-    return el.closest(".hero");
-  });
-  revealEls = revealEls.filter(function (el) {
-    return !el.closest(".hero");
-  });
-  heroReveals.forEach(function (el, i) {
-    el.style.setProperty("--delay", 0.25 + i * 0.1 + "s");
-    requestAnimationFrame(function () {
-      reveal(el);
-    });
-  });
-
   if ("IntersectionObserver" in window && !reduceMotion) {
     var revealObserver = new IntersectionObserver(
       function (entries) {
@@ -157,7 +159,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
     revealEls.forEach(function (el) {
       revealObserver.observe(el);
@@ -168,66 +170,19 @@
     });
   }
 
-  /* ---------- Status board: cluster nodes ---------- */
-  var nodesWrap = document.getElementById("nodes");
-  if (nodesWrap) {
-    var nodes = [];
-    for (var i = 0; i < 18; i++) {
-      var n = document.createElement("span");
-      if (Math.random() > 0.55) n.className = "on";
-      nodesWrap.appendChild(n);
-      nodes.push(n);
-    }
-    if (!reduceMotion) {
-      var nodesTimer = null;
-      var heroOnScreen = true;
-      var tick = function () {
-        var pick = nodes[Math.floor(Math.random() * nodes.length)];
-        pick.classList.toggle("on");
-      };
-      var syncNodes = function () {
-        var run = heroOnScreen && !document.hidden;
-        if (run && !nodesTimer) nodesTimer = setInterval(tick, 420);
-        if (!run && nodesTimer) {
-          clearInterval(nodesTimer);
-          nodesTimer = null;
-        }
-      };
-      var heroEl = document.querySelector(".hero");
-      if ("IntersectionObserver" in window && heroEl) {
-        new IntersectionObserver(function (entries) {
-          heroOnScreen = entries[0].isIntersecting;
-          heroEl.classList.toggle("is-paused", !heroOnScreen);
-          syncNodes();
-        }).observe(heroEl);
-      }
-      document.addEventListener("visibilitychange", syncNodes);
-      syncNodes();
-    }
-  }
-
-  /* ---------- Cursor spotlight on cards ---------- */
-  if (finePointer) {
-    Array.prototype.forEach.call(document.querySelectorAll(".spot"), function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", e.clientX - r.left + "px");
-        card.style.setProperty("--my", e.clientY - r.top + "px");
-      });
-    });
-  }
-
-  /* ---------- Magnetic buttons (subtle) ---------- */
+  /* ---------- Portrait tilts toward the pointer ---------- */
   if (finePointer && !reduceMotion) {
-    Array.prototype.forEach.call(document.querySelectorAll(".magnetic"), function (btn) {
-      btn.addEventListener("pointermove", function (e) {
-        var r = btn.getBoundingClientRect();
-        var x = (e.clientX - (r.left + r.width / 2)) * 0.18;
-        var y = (e.clientY - (r.top + r.height / 2)) * 0.28;
-        btn.style.transform = "translate(" + x + "px," + y + "px)";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tilt]"), function (frame) {
+      frame.addEventListener("pointermove", function (e) {
+        var r = frame.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        frame.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+        frame.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
       });
-      btn.addEventListener("pointerleave", function () {
-        btn.style.transform = "";
+      frame.addEventListener("pointerleave", function () {
+        frame.style.setProperty("--ry", "0deg");
+        frame.style.setProperty("--rx", "0deg");
       });
     });
   }
@@ -248,11 +203,12 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var email = copyBtn.getAttribute("data-email");
+      var label = copyBtn.querySelector("span");
       var done = function () {
-        copyBtn.querySelector("span").textContent = "Copied";
-        showToast("Email copied to clipboard");
+        label.textContent = "Copied";
+        showToast("Email address copied");
         setTimeout(function () {
-          copyBtn.querySelector("span").textContent = "Copy";
+          label.textContent = "Copy";
         }, 2200);
       };
       var fallback = function () {
@@ -279,18 +235,13 @@
     });
   }
 
-  /* ---------- Footer: year + Mumbai clock ---------- */
+  /* ---------- Footer: year and Mumbai time ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   var clockEl = document.getElementById("clock");
   if (clockEl && window.Intl) {
-    var fmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
+    var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
     var tick = function () {
       clockEl.textContent = fmt.format(new Date());
     };
